@@ -1,0 +1,209 @@
+[gd_scene load_steps=7 format=3 uid="uid://chud0001"]
+
+[ext_resource type="Script" path="res://scripts/HUD.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/day_pill.png" id="2_dpill"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/money_board.png" id="3_mboard"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/btn_sound.png" id="4_sound"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_summary"]
+bg_color = Color(0.98, 0.95, 0.9, 0.98)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5, 0.33, 0.2, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_size = 25
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+bg_color = Color(0.92, 0.98, 0.94, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.75, 0.55, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 5
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="TopLeft" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 25.0
+offset_right = 280.0
+offset_bottom = 145.0
+mouse_filter = 2
+
+[node name="DayPill" type="PanelContainer" parent="TopLeft"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="VBox" type="VBoxContainer" parent="TopLeft/DayPill"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="LblDay" type="Label" parent="TopLeft/DayPill/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.45, 0.3, 1)
+theme_override_font_sizes/font_size = 32
+text = "GÜN 1"
+horizontal_alignment = 1
+
+[node name="LblCustomer" type="Label" parent="TopLeft/DayPill/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.25, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+text = "Müşteri: 1/3"
+horizontal_alignment = 1
+
+[node name="TopRight" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 25.0
+offset_right = -30.0
+offset_bottom = 135.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="MoneyBoard" type="TextureRect" parent="TopRight"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -45.0
+offset_right = 240.0
+offset_bottom = 45.0
+grow_vertical = 2
+texture = ExtResource("3_mboard")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LblMoney" type="Label" parent="TopRight/MoneyBoard"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 35.0
+offset_top = -22.0
+offset_right = 160.0
+offset_bottom = 22.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0.3, 0.15, 0.05, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 34
+text = "$0"
+horizontal_alignment = 1
+
+[node name="BtnSound" type="TextureButton" parent="TopRight"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -40.0
+offset_right = 0.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_sound")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ModalDayEnd" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -220.0
+offset_right = 280.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_summary")
+
+[node name="VBox" type="VBoxContainer" parent="ModalDayEnd"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="Label" parent="ModalDayEnd/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.32, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+text = "🎉 Gün Tamamlandı! 🎉"
+horizontal_alignment = 1
+
+[node name="Stats" type="VBoxContainer" parent="ModalDayEnd/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LblSold" type="Label" parent="ModalDayEnd/VBox/Stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.2, 0.15, 1)
+theme_override_font_sizes/font_size = 24
+text = "Bugün Satılan Top: 0 Adet"
+horizontal_alignment = 1
+
+[node name="LblEarned" type="Label" parent="ModalDayEnd/VBox/Stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.6, 0.3, 1)
+theme_override_font_sizes/font_size = 28
+text = "Bugünkü Kazanç: $0"
+horizontal_alignment = 1
+
+[node name="LblTotal" type="Label" parent="ModalDayEnd/VBox/Stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.35, 0.1, 1)
+theme_override_font_sizes/font_size = 26
+text = "Toplam Kasa: $0"
+horizontal_alignment = 1
+
+[node name="BtnNextDay" type="Button" parent="ModalDayEnd/VBox"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "Sonraki Güne Başla ➔"
+
+[node name="BtnMainMenu" type="Button" parent="ModalDayEnd/VBox"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+text = "Ana Menüye Dön"

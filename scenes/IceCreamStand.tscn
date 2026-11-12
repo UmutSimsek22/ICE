@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://cstand001"]
+
+[ext_resource type="Script" path="res://scripts/IceCreamStand.gd" id="1_stand"]
+[ext_resource type="Texture2D" path="res://assets/images/gameplay/cone_clean.png" id="2_cone"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1"]
+radius = 65.0
+height = 240.0
+
+[node name="IceCreamStand" type="Area2D"]
+script = ExtResource("1_stand")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("CapsuleShape2D_1")
+
+[node name="ConeSprite" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_cone")
+
+[node name="Scoops" type="Node2D" parent="."]

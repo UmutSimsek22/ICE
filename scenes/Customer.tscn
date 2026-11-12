@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://b82cust001"]
+
+[ext_resource type="Script" path="res://scripts/Customer.gd" id="1_cust"]
+[ext_resource type="Texture2D" path="res://assets/images/gameplay/customer.png" id="2_spr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(280, 320)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
+bg_color = Color(1, 1, 1, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[node name="Customer" type="Area2D"]
+script = ExtResource("1_cust")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.9, 1.9)
+texture = ExtResource("2_spr")
+
+[node name="OrderBubble" type="PanelContainer" parent="."]
+offset_left = -220.0
+offset_top = -210.0
+offset_right = -30.0
+offset_bottom = -135.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="HBox" type="HBoxContainer" parent="OrderBubble"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
