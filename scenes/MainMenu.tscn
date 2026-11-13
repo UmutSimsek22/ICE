@@ -49,16 +49,16 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -160.0
-offset_top = -120.0
+offset_top = -178.0
 offset_right = 160.0
-offset_bottom = 260.0
+offset_bottom = 282.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 alignment = 1
 
 [node name="BtnBasla" type="TextureButton" parent="ButtonsContainer"]
-custom_minimum_size = Vector2(320, 78)
+custom_minimum_size = Vector2(320, 104)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("3_basla")
@@ -66,7 +66,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="BtnOynanis" type="TextureButton" parent="ButtonsContainer"]
-custom_minimum_size = Vector2(320, 78)
+custom_minimum_size = Vector2(320, 104)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("4_oynanis")
@@ -74,7 +74,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="BtnAyarlar" type="TextureButton" parent="ButtonsContainer"]
-custom_minimum_size = Vector2(320, 78)
+custom_minimum_size = Vector2(320, 104)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("5_ayarlar")
@@ -82,7 +82,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="BtnCikis" type="TextureButton" parent="ButtonsContainer"]
-custom_minimum_size = Vector2(320, 78)
+custom_minimum_size = Vector2(320, 104)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_cikis")
@@ -131,11 +131,12 @@ size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.25, 0.2, 0.15, 1)
 theme_override_font_sizes/font_size = 22
 text = "1. Müşteri geldiğinde sipariş balonuna dikkat edin.
-2. Alttaki küvetlerden istenen dondurmaya (Çilek, Vanilya, Çikolata) tıklayın.
-3. Kaşığa aldığınız topu sağ üstteki külaha tıklayarak ekleyin.
-4. Külahı sürükleyip müşteriye bırakarak teslim edin!
-5. Hatalı külahları soldaki çöp kutusuna atabilirsiniz.
-6. Her gün 3 müşteri gelir, kazancınız günden güne birikir!"
+2. Tezgahtaki dondurma kaşığına tıklayarak elinize alın.
+3. Küvetlerden istenen aromayı (Çikolata, Vanilya, Çilek) kaşığa alın; aynı küvete tıklayarak geri bırakabilirsiniz.
+4. Külaha tıklayarak topu yerleştirin (en fazla 3 top).
+5. Hazırlama bitince kaşığı tepsisine tıklayıp geri bırakın.
+6. Külahı tutup müşteriye sürükleyerek teslim edin! Hatalı külahı sol üstteki çöp kutusuna atabilirsiniz.
+7. İstediğiniz zaman ESC tuşuyla oyunu duraklatabilirsiniz."
 autowrap_mode = 2
 
 [node name="BtnCloseOynanis" type="Button" parent="Modals/ModalOynanis/VBox"]

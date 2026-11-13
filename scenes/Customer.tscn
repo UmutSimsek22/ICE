@@ -1,44 +1,49 @@
 [gd_scene load_steps=5 format=3 uid="uid://b82cust001"]
 
 [ext_resource type="Script" path="res://scripts/Customer.gd" id="1_cust"]
-[ext_resource type="Texture2D" path="res://assets/images/gameplay/customer.png" id="2_spr"]
+[ext_resource type="Texture2D" path="res://assets/images/gameplay/customer_1.png" id="2_spr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
-size = Vector2(280, 320)
+size = Vector2(280, 360)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
-bg_color = Color(1, 1, 1, 0.95)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.2, 0.2, 0.2, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.22, 0.16, 0.14, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
 
-[node name="Customer" type="Area2D"]
+[node name="Customer" type="Area2D" groups=["customer"]]
 script = ExtResource("1_cust")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -10)
+position = Vector2(0, 0)
 shape = SubResource("RectangleShape2D_1")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(1.9, 1.9)
+scale = Vector2(0.76, 0.76)
 texture = ExtResource("2_spr")
 
 [node name="OrderBubble" type="PanelContainer" parent="."]
-offset_left = -220.0
-offset_top = -210.0
-offset_right = -30.0
-offset_bottom = -135.0
+offset_left = -360.0
+offset_top = -170.0
+offset_right = -130.0
+offset_bottom = -90.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
 
 [node name="HBox" type="HBoxContainer" parent="OrderBubble"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
 alignment = 1

@@ -12,6 +12,8 @@ extends Control
 @onready var check_fullscreen: CheckBox = $Modals/ModalAyarlar/VBox/FullscreenRow/CheckBox
 
 func _ready() -> void:
+	get_tree().paused = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	btn_basla.pressed.connect(_on_basla_pressed)
 	btn_oynanis.pressed.connect(_on_oynanis_pressed)
 	btn_ayarlar.pressed.connect(_on_ayarlar_pressed)
@@ -31,6 +33,7 @@ func _ready() -> void:
 		slider_volume.value_changed.connect(_on_volume_changed)
 	
 	if check_fullscreen:
+		check_fullscreen.button_pressed = (DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)
 		check_fullscreen.toggled.connect(_on_fullscreen_toggled)
 
 func _on_basla_pressed() -> void:

@@ -14,6 +14,7 @@ const BGM_PATH = "res://assets/audio/bgm.wav"
 var bgm_player: AudioStreamPlayer
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	bgm_player = AudioStreamPlayer.new()
 	bgm_player.stream = load(BGM_PATH)
 	bgm_player.volume_db = -6.0
@@ -22,8 +23,7 @@ func _ready() -> void:
 	bgm_player.play()
 
 func _on_bgm_finished() -> void:
-	if not GameManager.sound_muted:
-		bgm_player.play()
+	bgm_player.play()
 
 func play_sound(sound_name: String) -> void:
 	if GameManager.sound_muted:

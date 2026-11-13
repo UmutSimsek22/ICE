@@ -11,12 +11,12 @@ height = 240.0
 script = ExtResource("1_stand")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -60)
+position = Vector2(0, -55)
 shape = SubResource("CapsuleShape2D_1")
 
 [node name="ConeSprite" type="Sprite2D" parent="."]
 position = Vector2(0, 0)
-scale = Vector2(0.9, 0.9)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_cone")
 
 [node name="Scoops" type="Node2D" parent="."]

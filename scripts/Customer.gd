@@ -7,16 +7,32 @@ signal customer_served(success: bool)
 @onready var bubble: Control = $OrderBubble
 @onready var icons_container: HBoxContainer = $OrderBubble/HBox
 
+const CUSTOMER_TEXTURES: Array[String] = [
+	"res://assets/images/gameplay/customer_1.png",
+	"res://assets/images/gameplay/customer_2.png",
+	"res://assets/images/gameplay/customer_3.png",
+]
+const SPRITE_SCALE: float = 0.76
+const SILL_BOTTOM_Y: float = 175.0
+
 var order: Array[String] = [] # e.g. ["strawberry", "chocolate"]
 var is_active: bool = false
 
 func _ready() -> void:
 	visible = false
 
-func arrive(new_order: Array[String]) -> void:
+func arrive(new_order: Array[String], variant_idx: int = -1) -> void:
 	order = new_order.duplicate()
 	is_active = true
 	visible = true
+	
+	var idx = variant_idx if (variant_idx >= 0 and variant_idx < CUSTOMER_TEXTURES.size()) else (randi() % CUSTOMER_TEXTURES.size())
+	var tex: Texture2D = load(CUSTOMER_TEXTURES[idx])
+	sprite.texture = tex
+	sprite.scale = Vector2(SPRITE_SCALE, SPRITE_SCALE)
+	# Align bottom of customer's folded hands right onto the truck window sill
+	sprite.position = Vector2(0.0, SILL_BOTTOM_Y - (tex.get_height() * SPRITE_SCALE * 0.5))
+	
 	_update_bubble_display()
 	SoundManager.play_sound("bell")
 	
@@ -28,23 +44,21 @@ func arrive(new_order: Array[String]) -> void:
 	tween.tween_property(self, "modulate:a", 1.0, 0.3)
 
 func _update_bubble_display() -> void:
-	# Clear previous icons
 	for child in icons_container.get_children():
 		child.queue_free()
 	
-	# Count occurrences of each flavor
 	var counts: Dictionary = {}
 	for flavor in order:
 		counts[flavor] = counts.get(flavor, 0) + 1
 	
 	for flavor in counts.keys():
 		var hbox = HBoxContainer.new()
-		hbox.add_theme_constant_override("separation", 4)
+		hbox.add_theme_constant_override("separation", 6)
 		
 		var icon = TextureRect.new()
 		var icon_path = "res://assets/images/ui/icon_scoop_" + flavor + "_clean.png"
 		icon.texture = load(icon_path)
-		icon.custom_minimum_size = Vector2(40, 32)
+		icon.custom_minimum_size = Vector2(46, 42)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		hbox.add_child(icon)
@@ -52,7 +66,7 @@ func _update_bubble_display() -> void:
 		var lbl = Label.new()
 		lbl.text = "x" + str(counts[flavor])
 		lbl.add_theme_color_override("font_color", Color(0.2, 0.2, 0.2, 1))
-		lbl.add_theme_font_size_override("font_size", 20)
+		lbl.add_theme_font_size_override("font_size", 24)
 		hbox.add_child(lbl)
 		
 		icons_container.add_child(hbox)
@@ -67,11 +81,9 @@ func check_order(delivered_scoops: Array[String]) -> bool:
 	sorted_delivered.sort()
 	
 	if sorted_order == sorted_delivered:
-		# Correct delivery!
 		_depart(true)
 		return true
 	else:
-		# Wrong delivery!
 		SoundManager.play_sound("error")
 		_shake_head()
 		return false

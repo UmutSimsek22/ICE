@@ -1,14 +1,17 @@
-[gd_scene load_steps=12 format=3 uid="uid://cgame0001"]
+[gd_scene load_steps=13 format=3 uid="uid://cgame0001"]
 
 [ext_resource type="Script" path="res://scripts/Game.gd" id="1_game"]
 [ext_resource type="Texture2D" path="res://assets/images/gameplay/game_background.png" id="2_bg"]
 [ext_resource type="PackedScene" path="res://scenes/Customer.tscn" id="3_cust"]
 [ext_resource type="PackedScene" path="res://scenes/IceCreamStand.tscn" id="4_stand"]
 [ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="5_hud"]
-[ext_resource type="Texture2D" path="res://assets/images/gameplay/scoop_cursor.png" id="6_cur"]
+[ext_resource type="Texture2D" path="res://assets/images/gameplay/scoop_empty.png" id="6_scoop"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_trash"]
-size = Vector2(230, 260)
+size = Vector2(230, 280)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tray"]
+size = Vector2(380, 110)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tub_choc"]
 size = Vector2(500, 310)
@@ -27,33 +30,44 @@ position = Vector2(960, 540)
 texture = ExtResource("2_bg")
 
 [node name="Customer" parent="." instance=ExtResource("3_cust")]
-position = Vector2(960, 380)
+position = Vector2(960, 320)
 
 [node name="TrashCan" type="Area2D" parent="." groups=["trash"]]
-position = Vector2(320, 380)
+position = Vector2(311, 406)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TrashCan"]
 shape = SubResource("RectangleShape2D_trash")
 
 [node name="IceCreamStand" parent="." instance=ExtResource("4_stand")]
-position = Vector2(1480, 420)
+position = Vector2(1502, 424)
+
+[node name="ScoopTray" type="Area2D" parent="."]
+position = Vector2(1375, 662)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoopTray"]
+shape = SubResource("RectangleShape2D_tray")
+
+[node name="ScoopOnTray" type="Sprite2D" parent="ScoopTray"]
+rotation = 1.0472
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("6_scoop")
 
 [node name="Tubs" type="Node2D" parent="."]
 
 [node name="TubChocolate" type="Area2D" parent="Tubs"]
-position = Vector2(470, 890)
+position = Vector2(477, 880)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tubs/TubChocolate"]
 shape = SubResource("RectangleShape2D_tub_choc")
 
 [node name="TubVanilla" type="Area2D" parent="Tubs"]
-position = Vector2(960, 890)
+position = Vector2(955, 880)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tubs/TubVanilla"]
 shape = SubResource("RectangleShape2D_tub_van")
 
 [node name="TubStrawberry" type="Area2D" parent="Tubs"]
-position = Vector2(1450, 890)
+position = Vector2(1442, 880)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tubs/TubStrawberry"]
 shape = SubResource("RectangleShape2D_tub_straw")
@@ -62,8 +76,9 @@ shape = SubResource("RectangleShape2D_tub_straw")
 
 [node name="HUD" parent="CanvasLayer" instance=ExtResource("5_hud")]
 
-[node name="CursorScoop" type="Sprite2D" parent="."]
+[node name="HeldScoop" type="Sprite2D" parent="."]
+visible = false
 z_index = 100
-scale = Vector2(1.2, 1.2)
-texture = ExtResource("6_cur")
-offset = Vector2(-20, -10)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("6_scoop")
+offset = Vector2(-42, 136)
