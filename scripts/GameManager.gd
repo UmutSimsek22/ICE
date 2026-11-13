@@ -11,6 +11,21 @@ signal money_changed(new_amount: int)
 signal day_changed(new_day: int)
 signal sound_toggled(muted: bool)
 
+func _ready() -> void:
+	_setup_custom_cursors()
+
+func _setup_custom_cursors() -> void:
+	var arrow_tex: Texture2D = load("res://assets/images/ui/cursor_pointer.png")
+	var pointing_tex: Texture2D = load("res://assets/images/ui/cursor_pointing.png")
+	
+	# Hotspot at (6, 2): exact fingertip of the glove
+	var tip_hotspot = Vector2(6, 2)
+	
+	if arrow_tex:
+		Input.set_custom_mouse_cursor(arrow_tex, Input.CURSOR_ARROW, tip_hotspot)
+	if pointing_tex:
+		Input.set_custom_mouse_cursor(pointing_tex, Input.CURSOR_POINTING_HAND, tip_hotspot)
+
 func add_money(amount: int) -> void:
 	total_money += amount
 	money_changed.emit(total_money)
