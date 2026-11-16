@@ -1,11 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://c5q3xmenu001"]
+[gd_scene format=3 uid="uid://c5q3xmenu001"]
 
-[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/images/menu/menu_background.png" id="2_bg"]
-[ext_resource type="Texture2D" path="res://assets/images/menu/btn_basla.png" id="3_basla"]
-[ext_resource type="Texture2D" path="res://assets/images/menu/btn_oynanis.png" id="4_oynanis"]
-[ext_resource type="Texture2D" path="res://assets/images/menu/btn_ayarlar.png" id="5_ayarlar"]
-[ext_resource type="Texture2D" path="res://assets/images/menu/btn_cikis.png" id="6_cikis"]
+[ext_resource type="Script" uid="uid://cqnwrv504kast" path="res://scripts/MainMenu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://8bodtggh0x1r" path="res://assets/images/menu/menu_background.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://b3rp58sebbk3o" path="res://assets/images/menu/btn_basla.png" id="3_basla"]
+[ext_resource type="Texture2D" uid="uid://inadfrm5mstn" path="res://assets/images/menu/btn_oynanis.png" id="4_oynanis"]
+[ext_resource type="Texture2D" uid="uid://ceb63s6hkh2y3" path="res://assets/images/menu/btn_ayarlar.png" id="5_ayarlar"]
+[ext_resource type="Texture2D" uid="uid://dixrqemeucxwd" path="res://assets/images/menu/btn_cikis.png" id="6_cikis"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
 bg_color = Color(0.98, 0.94, 0.88, 0.98)
@@ -21,7 +21,7 @@ corner_radius_bottom_left = 24
 shadow_size = 20
 shadow_offset = Vector2(0, 8)
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=1558989945]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,7 +30,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=1464411760]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,9 +41,8 @@ texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ButtonsContainer" type="VBoxContainer" parent="."]
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=956319061]
 layout_mode = 1
-anchors_preset = 0
 offset_left = 289.0
 offset_top = 480.0
 offset_right = 639.0
@@ -51,7 +50,7 @@ offset_bottom = 966.0
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="BtnBasla" type="TextureButton" parent="ButtonsContainer"]
+[node name="BtnBasla" type="TextureButton" parent="ButtonsContainer" unique_id=1325718277]
 custom_minimum_size = Vector2(350, 108)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -59,7 +58,7 @@ texture_normal = ExtResource("3_basla")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="BtnOynanis" type="TextureButton" parent="ButtonsContainer"]
+[node name="BtnOynanis" type="TextureButton" parent="ButtonsContainer" unique_id=699608756]
 custom_minimum_size = Vector2(350, 108)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -67,7 +66,7 @@ texture_normal = ExtResource("4_oynanis")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="BtnAyarlar" type="TextureButton" parent="ButtonsContainer"]
+[node name="BtnAyarlar" type="TextureButton" parent="ButtonsContainer" unique_id=659323839]
 custom_minimum_size = Vector2(350, 108)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -75,7 +74,7 @@ texture_normal = ExtResource("5_ayarlar")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="BtnCikis" type="TextureButton" parent="ButtonsContainer"]
+[node name="BtnCikis" type="TextureButton" parent="ButtonsContainer" unique_id=296801870]
 custom_minimum_size = Vector2(350, 108)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -83,16 +82,20 @@ texture_normal = ExtResource("6_cikis")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Modals" type="Control" parent="."]
+[node name="Modals" type="Control" parent="." unique_id=1648767790]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 1.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ModalOynanis" type="PanelContainer" parent="Modals"]
+[node name="ModalOynanis" type="PanelContainer" parent="Modals" unique_id=1947253974]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -108,18 +111,18 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
 
-[node name="VBox" type="VBoxContainer" parent="Modals/ModalOynanis"]
+[node name="VBox" type="VBoxContainer" parent="Modals/ModalOynanis" unique_id=1434924400]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Title" type="Label" parent="Modals/ModalOynanis/VBox"]
+[node name="Title" type="Label" parent="Modals/ModalOynanis/VBox" unique_id=1382596971]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.32, 0.22, 1)
 theme_override_font_sizes/font_size = 36
 text = "Nasıl Oynanır?"
 horizontal_alignment = 1
 
-[node name="Instructions" type="Label" parent="Modals/ModalOynanis/VBox"]
+[node name="Instructions" type="Label" parent="Modals/ModalOynanis/VBox" unique_id=2071175862]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.25, 0.2, 0.15, 1)
@@ -133,14 +136,14 @@ text = "1. Müşteri geldiğinde sipariş balonuna dikkat edin.
 7. İstediğiniz zaman ESC tuşuyla oyunu duraklatabilirsiniz."
 autowrap_mode = 2
 
-[node name="BtnCloseOynanis" type="Button" parent="Modals/ModalOynanis/VBox"]
+[node name="BtnCloseOynanis" type="Button" parent="Modals/ModalOynanis/VBox" unique_id=1686107660]
 custom_minimum_size = Vector2(160, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 text = "Tamam"
 
-[node name="ModalAyarlar" type="PanelContainer" parent="Modals"]
+[node name="ModalAyarlar" type="PanelContainer" parent="Modals" unique_id=2020645189]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -156,48 +159,48 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
 
-[node name="VBox" type="VBoxContainer" parent="Modals/ModalAyarlar"]
+[node name="VBox" type="VBoxContainer" parent="Modals/ModalAyarlar" unique_id=1961388354]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Title" type="Label" parent="Modals/ModalAyarlar/VBox"]
+[node name="Title" type="Label" parent="Modals/ModalAyarlar/VBox" unique_id=1818775470]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.32, 0.22, 1)
 theme_override_font_sizes/font_size = 36
 text = "Ayarlar"
 horizontal_alignment = 1
 
-[node name="VolumeRow" type="HBoxContainer" parent="Modals/ModalAyarlar/VBox"]
+[node name="VolumeRow" type="HBoxContainer" parent="Modals/ModalAyarlar/VBox" unique_id=1304750053]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Modals/ModalAyarlar/VBox/VolumeRow"]
+[node name="Label" type="Label" parent="Modals/ModalAyarlar/VBox/VolumeRow" unique_id=752208319]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.2, 0.15, 1)
 theme_override_font_sizes/font_size = 22
 text = "Ses Seviyesi:"
 
-[node name="HSlider" type="HSlider" parent="Modals/ModalAyarlar/VBox/VolumeRow"]
+[node name="HSlider" type="HSlider" parent="Modals/ModalAyarlar/VBox/VolumeRow" unique_id=811276594]
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="FullscreenRow" type="HBoxContainer" parent="Modals/ModalAyarlar/VBox"]
+[node name="FullscreenRow" type="HBoxContainer" parent="Modals/ModalAyarlar/VBox" unique_id=1841649994]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Modals/ModalAyarlar/VBox/FullscreenRow"]
+[node name="Label" type="Label" parent="Modals/ModalAyarlar/VBox/FullscreenRow" unique_id=1926303076]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.2, 0.15, 1)
 theme_override_font_sizes/font_size = 22
 text = "Tam Ekran:"
 
-[node name="CheckBox" type="CheckBox" parent="Modals/ModalAyarlar/VBox/FullscreenRow"]
+[node name="CheckBox" type="CheckBox" parent="Modals/ModalAyarlar/VBox/FullscreenRow" unique_id=1278813328]
 layout_mode = 2
 
-[node name="BtnCloseAyarlar" type="Button" parent="Modals/ModalAyarlar/VBox"]
+[node name="BtnCloseAyarlar" type="Button" parent="Modals/ModalAyarlar/VBox" unique_id=467702217]
 custom_minimum_size = Vector2(160, 50)
 layout_mode = 2
 size_flags_horizontal = 4
